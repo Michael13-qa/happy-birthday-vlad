@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Birthday Mission Vlad</title>
+<style>
+body{margin:0;font-family:Segoe UI,sans-serif;background:linear-gradient(135deg,#0f172a,#111827,#312e81);color:#fff}
+.wrap{max-width:950px;margin:auto;padding:20px}
+.card{background:#161b22;border:1px solid #30363d;border-radius:20px;padding:25px;margin-top:20px}
+.hidden{display:none}
+button{background:linear-gradient(135deg,#3b82f6,#8b5cf6);border:0;color:#fff;padding:14px 24px;border-radius:12px;cursor:pointer;margin:4px}
+.progress{height:12px;background:#222;border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#22c55e,#60a5fa,#8b5cf6);transition:.4s}
+.center{text-align:center}
+#game{height:380px;background:#07122a;border-radius:14px;position:relative;overflow:hidden}
+.item{position:absolute;padding:10px 14px;background:#1f2937;border-radius:12px;cursor:pointer;animation:fade 4s linear forwards}
+@keyframes fade{0%{opacity:0;transform:scale(.8)}10%{opacity:1}90%{opacity:1}100%{opacity:0;transform:translateY(-20px)}}
+.bar{height:10px;background:#222;border-radius:99px;overflow:hidden;margin:10px 0}
+.barfill{height:100%;width:0;background:linear-gradient(90deg,#22c55e,#60a5fa,#8b5cf6)}
+pre{background:#010409;padding:15px;border-radius:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="progress"><div id="topbar" class="fill"></div></div>
+
+<div id="s1" class="card">
+<h1>⚡ Birthday Mission</h1>
+<p>Пройди місію для розблокування сюрпризу.</p>
+<button onclick="go('s1','s2',20)">Accept Mission</button>
+</div>
+
+<div id="s2" class="card hidden center">
+<h2>🎂 Find Birthday Build</h2>
+<button onclick="alert('Не той build 😄')">React Release</button>
+<button onclick="alert('Не той build 😄')">Node Update</button>
+<button onclick="go('s2','s3',40);startGame()">🎉 Birthday Build</button>
+</div>
+
+<div id="s3" class="card hidden">
+<h2>🎁 Collect Birthday Wishes</h2>
+<p>Зібрано: <span id="cnt">0</span>/13</p>
+<div class="bar"><div id="wishbar" class="barfill"></div></div>
+<div id="game"></div>
+<div id="list"></div>
+</div>
+
+<div id="s4" class="card hidden">
+<h2>💎 Unlocking wishes for Vlad </h2>
+<button onclick="openCard(this,'❤️ Бажаю вам з Катею багато щастя, взаєморозуміння, підтримки та шаленого кохання!')">❤️ Love</button>
+<button onclick="openCard(this,'💻 Успішних проєктів та крутих релізів!')">💻 Frontend</button>
+<button onclick="openCard(this,'💪 Сили та результатів у спорті!')">💪 Sport</button>
+<button onclick="openCard(this,'✈️ Більше подорожей та пригод!')">✈️ Travel</button>
+<button onclick="openCard(this,'⚖️ Успіхів у GTA-карʼєрі 😎')">⚖️ GTA Lawyer</button>
+<div id="profile"></div>
+</div>
+
+<div id="s5" class="card hidden">
+<h2>🚀 Deploy Birthday Build</h2>
+<button onclick="deploy()">Deploy</button>
+<pre id="term"></pre>
+</div>
+
+<div id="s6" class="card hidden">
+<h1>🎉 З ДНЕМ НАРОДЖЕННЯ, ВЛАД! 🎉</h1>
+<p>🏆 Legend Status: UNLOCKED</p>
+<p>✅ Birthday Build знайдено</p>
+<p>✅ 13 побажань зібрано</p>
+<p>✅ Побажання для Влада розблоковано</p>
+<p>✅ Birthday Build задеплоєно</p>
+<hr>
+<p>З Днем народження, друже! 🎉🥳</p>
+<p>Бажаю тобі міцного здоров'я, щастя, успіхів у всіх справах та побільше крутих моментів у житті.</p>
+<p>💻 Нехай усі твої ідеї та проєкти успішно реалізовуються.</p>
+<p>💪🔥 Нехай тренування приносять сили та круті результати.</p>
+<p>✈️🌍❤️ Бажаю багато яскравих подорожей разом із коханою.</p>
+<p>❤️ Бажаю вам з Катею багато щастя, взаєморозуміння, підтримки та шаленого кохання. Нехай попереду буде ще більше спільних подорожей, яскравих емоцій та моментів, які захочеться згадувати все життя.</p>
+<p>😎⚖️ Нехай кар'єра державного адвоката в GTA стрімко йде вгору.</p>
+
+<h2>🚀 Happy Coding, Владосіщееее! 🚀</h2>
+
+<hr>
+
+<h3>💭 Маленька думка на майбутнє</h3>
+
+<p>
+Життя трохи схоже на розробку.
+Не завжди все працює з першого разу,
+інколи доводиться шукати баги,
+щось переробляти та починати заново.
+</p>
+
+<p>
+Але саме з маленьких кроків, спроб, помилок та перемог
+складаються найкращі історії.
+</p>
+
+<p>
+Найцінніше в житті — це не ідеальний код,
+не бездоганний план і навіть не кінцевий результат.
+</p>
+
+<p>
+Найцінніше — це люди поруч,
+спільні пригоди,
+щасливі моменти,
+місця, які хочеться згадувати,
+і спогади, які залишаються з нами назавжди.
+</p>
+
+<p>
+Тож нехай попереду буде ще більше подорожей,
+крутих проєктів,
+нових звершень,
+щирих людей поруч
+та приводів пишатися собою.
+</p>
+
+<h2>❤️ Be Happy. Stay Strong. Keep Coding.</h2>
+
+<button id="restartBtn">🔄 Запустити ще один рік життя</button>
+
+<p style="opacity:.75;margin-top:25px">
+Stable Release • Vlad v77777777 🚀
+</p>
+
+<button id="authorBtn">👀 Дізнатись про автора місії</button>
+
+<div id="authorCard" style="display:none;margin-top:20px;">
+
+<pre style="background:#0d1117;border-radius:12px;padding:16px;text-align:left;color:#e6edf3">
+
+Mission Author Loaded...
+
+Name: Michael ⚽
+Role: Friend
+
+Adventure Partner: ACTIVE 🗺️
+Victory Support System: ENABLED 🏆
+Lifetime Support: ENABLED 🚀
+
+Status: FRIENDSHIP CONFIRMED 🤝💪
+
+</pre>
+
+</div>
+
+</div>
+
+
+</div>
+<script>
+function go(a,b,p){document.getElementById(a).classList.add('hidden');document.getElementById(b).classList.remove('hidden');document.getElementById('topbar').style.width=p+'%'}
+
+const wishes=['❤️ Щастя','💪 Здоров’я','🚀 Успіх','💰 Достаток','🎯 Мотивація','💻 Проєкти','✈️ Подорожі','🌍 Нові країни','🔥 Натхнення','🤝 Друзі','🏆 Перемоги','⚖️ GTA Кар’єра','😊 Настрій'];
+const collected=new Set();
+const active=new Set();
+
+function startGame(){
+const game=document.getElementById('game');
+const spawn=setInterval(()=>{
+const remaining=wishes.filter(w=>!collected.has(w));
+const available=remaining.filter(w=>!active.has(w));
+if(remaining.length===0){clearInterval(spawn);setTimeout(()=>go('s3','s4',60),800);return;}
+if(available.length===0)return;
+const item=available[Math.floor(Math.random()*available.length)];
+active.add(item);
+
+const d=document.createElement('div');
+d.className='item';
+d.innerText=item;
+d.style.left=Math.random()*75+'%';
+d.style.top=Math.random()*75+'%';
+
+d.onclick=()=>{
+if(collected.has(item)) return;
+collected.add(item);
+active.delete(item);
+document.getElementById('cnt').innerText=collected.size;
+document.getElementById('wishbar').style.width=(collected.size/13*100)+'%';
+list.innerHTML += '<div>✔ '+item+'</div>';
+d.remove();
+};
+game.appendChild(d);
+setTimeout(()=>{active.delete(item); if(d.parentNode)d.remove();},4000);
+},700);
+}
+
+let opened=0;
+function openCard(btn,msg){
+if(btn.disabled)return;
+btn.disabled=true;
+opened++;
+profile.innerHTML += '<p>'+msg+'</p>';
+if(opened===5)setTimeout(()=>go('s4','s5',80),1000);
+}
+
+function deploy(){
+const lines=['npm run birthday-build','✔ Loading friendship','✔ Loading wishes','✔ Building surprise','✔ Deploying','Build successful'];
+let i=0;
+const x=setInterval(()=>{
+term.textContent += lines[i]+'\n';
+i++;
+if(i===lines.length){clearInterval(x);setTimeout(()=>go('s5','s6',100),1200);}
+},700);
+}
+
+document.addEventListener('click', function(e){
+
+ if(e.target && e.target.id==='authorBtn'){
+   const card=document.getElementById('authorCard');
+   card.style.display=card.style.display==='none'?'block':'none';
+ }
+
+ if(e.target && e.target.id==='restartBtn'){
+   alert(`🏆 Vlad Build v77777777 Released
+
+Patch Notes:
+
++1 рік досвіду
++100 до мудрості
++100 до легендарності
++∞ до пригод
++∞ до щасливих моментів
++∞ до крутих релізів
+
+Known Issues:
+- бажання подорожувати не виправлено
+- любов до спорту працює як задумано
+- мотивація створювати нові проєкти іноді занадто висока
+
+System Status:
+✔ Healthy
+✔ Happy
+✔ Loved ❤️
+✔ Legendary
+
+Наступний реліз через 365 днів 🚀`);
+ }
+});
+</script>
+</body>
+</html>
